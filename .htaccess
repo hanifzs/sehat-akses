@@ -1,0 +1,13 @@
+Options -Indexes
+DirectoryIndex index.php
+RewriteEngine On
+
+# Hanya public/ yang boleh diakses melalui HTTP.
+RewriteRule ^(?:app|config|database|docs|tests|storage|includes|admin|pasien|petugas)(?:/|$) - [F,L,NC]
+RewriteRule (^|/)\. - [F,L]
+RewriteRule \.(?:sql|md|log|ini|bak|zip)$ - [F,L,NC]
+
+RewriteRule ^$ public/index.php [L,QSA]
+RewriteRule ^assets/(.*)$ public/assets/$1 [L]
+RewriteRule ^public/ - [L]
+RewriteRule . public/index.php [L,QSA]

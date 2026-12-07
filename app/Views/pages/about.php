@@ -1,0 +1,9 @@
+<section class="container section">
+    <span class="eyebrow">TENTANG SEHAT AKSES</span>
+    <h1 class="page-title">Akses yang lebih baik,<br>dimulai dari informasi.</h1>
+    <p class="lead narrow">Proyek akademik Struktur Data: platform informasi fasilitas kesehatan dan simulasi antrean untuk Kabupaten Sidoarjo, Jawa Timur.</p>
+    <div class="about-grid">
+        <article class="info-card"><h2>Batasan yang perlu Anda tahu</h2><ul class="readable-list"><li>Bukan sistem resmi Puskesmas, klinik, atau rumah sakit.</li><li>Bukan rekam medis elektronik dan bukan alat diagnosis.</li><li>Antrean hanya simulasi akademik, tidak terhubung dengan antrean nyata.</li><li>Data awal berlabel DEMO. Alamat, telepon, jam operasional, dan koordinat yang belum terverifikasi tidak diklaim sebagai fakta.</li><li>Jangan memasukkan data medis atau identitas sensitif.</li></ul></article>
+        <article class="info-card"><span class="phase-badge">STATUS PENGEMBANGAN</span><h2>Akun, penugasan & antrean</h2><p>Admin dapat mengelola akun, status/peran dan penugasan petugas. Semua peran dapat mengubah profil/password dengan verifikasi password saat ini. Sesi lama dicabut setelah perubahan akun. Booking transaksional, FIFO, enam struktur data, katalog, peta dan undo terbatas tetap tersedia. Halaman bukti struktur data dan Graph hanya dapat diakses admin.</p><p>Peta hanya menampilkan koordinat dengan bukti pemeriksaan. Seed DEMO tetap tanpa koordinat. Graph bukan rute atau rujukan medis resmi. Booking tidak mendaftarkan pengguna ke fasilitas nyata.</p><p>Belum ada verifikasi/reset email, MFA, estimasi waktu tunggu, jadwal medis resmi, atau notifikasi layanan.</p><a class="text-link" href="<?= e(url('cara-kerja')) ?>">Pelajari alur penggunaan →</a><p>Aplikasi belum di-deploy secara publik.</p></article>
+    </div>
+</section>

@@ -1,0 +1,43 @@
+# Runtime configuration and private access/data must never enter Git.
+.env
+.env.*
+!.env.example
+private/
+*.private.*
+.vercel/
+.npmrc
+.netrc
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Dependencies and generated/build output.
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+
+# Database exports and backups (schema/migration .sql files remain tracked).
+*.dump
+*.sql.dump
+*.sql.gz
+*.sqlite
+*.sqlite3
+*.db
+*.bak
+*.backup
+/storage/logs/*
+!/storage/logs/.gitkeep
+/storage/sessions/*
+!/storage/sessions/.gitkeep
+/storage/test-results/*
+!/storage/test-results/.gitkeep
+*.log
+*.zip
+__pycache__/
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db

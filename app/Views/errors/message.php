@@ -1,0 +1,1 @@
+<section class="container section error-page"><span class="eyebrow">SEHAT AKSES / <?= http_response_code() ?></span><h1 class="page-title"><?= e($title) ?></h1><p class="lead"><?= e($message) ?></p><a class="button primary" href="<?= e(url()) ?>">Kembali ke beranda →</a></section>

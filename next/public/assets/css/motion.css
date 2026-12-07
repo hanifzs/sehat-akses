@@ -1,0 +1,88 @@
+/* Restrained motion layer. Loaded last; original CSS remains byte-identical. */
+.reference-refresh {
+  --motion-fast: 140ms;
+  --motion-base: 220ms;
+  --motion-enter: 380ms;
+  --motion-ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+@keyframes sa-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes sa-float { from { transform: translateY(-4px); } to { transform: translateY(4px); } }
+@keyframes sa-pulse { 0% { transform: scale(.72); opacity: .5; } 70%, 100% { transform: scale(1.35); opacity: 0; } }
+@keyframes sa-popup { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+@keyframes sa-disclosure { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes sa-page { from { opacity: .55; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes sa-spin { to { transform: rotate(360deg); } }
+
+/* 1. Hero: one entrance per load, then a slow ambient float on decorative art. */
+.reference-refresh .reference-hero-copy > * { animation: sa-enter var(--motion-enter) var(--motion-ease) both; }
+.reference-refresh .reference-hero-copy > :nth-child(2) { animation-delay: 70ms; }
+.reference-refresh .reference-hero-copy > :nth-child(3) { animation-delay: 140ms; }
+.reference-refresh .reference-hero-copy > :nth-child(4) { animation-delay: 210ms; }
+.reference-refresh .reference-hero-copy > :nth-child(5) { animation-delay: 280ms; }
+.reference-refresh .reference-hero > .health-illustration { animation: sa-enter 520ms var(--motion-ease) 80ms both; }
+.reference-refresh .reference-hero > .health-illustration svg { animation: sa-float 6s ease-in-out infinite alternate; }
+.reference-refresh .reference-login .login-story-copy > * { animation: sa-enter var(--motion-enter) var(--motion-ease) both; }
+.reference-refresh .reference-login .login-story-copy > :nth-child(2) { animation-delay: 90ms; }
+.reference-refresh .reference-login .login-story-copy > :nth-child(3) { animation-delay: 160ms; }
+
+/* 2. Header: scroll state + hover underline. Existing active state stays intact. */
+.reference-refresh .site-header { transition: background-color var(--motion-base) var(--motion-ease), box-shadow var(--motion-base) var(--motion-ease), border-color var(--motion-base) var(--motion-ease); }
+.reference-refresh .site-header[data-scrolled] { background: rgba(246, 248, 247, .95); box-shadow: 0 6px 22px rgba(21, 63, 73, .09); border-bottom-color: #c9d8d4; }
+.reference-refresh .site-header .navigation a:not(.nav-account) { position: relative; }
+.reference-refresh .site-header .navigation a:not(.nav-account)::after { content: ""; position: absolute; inset-inline: 0; bottom: 6px; height: 2px; background: #0b807b; transform: scaleX(0); transform-origin: left center; transition: transform var(--motion-base) var(--motion-ease); }
+.reference-refresh .site-header .navigation a:not(.nav-account)[aria-current="page"] { box-shadow: none; }
+.reference-refresh .site-header .navigation a:not(.nav-account)[aria-current="page"]::after { transform: scaleX(1); }
+.reference-refresh .site-header .navigation .nav-account { transition: transform var(--motion-fast) var(--motion-ease), background-color var(--motion-fast) var(--motion-ease), box-shadow var(--motion-fast) var(--motion-ease); }
+.reference-refresh .site-footer { animation: sa-enter var(--motion-enter) var(--motion-ease) 120ms both; }
+.reference-refresh .footer-project-links a { transition: color var(--motion-fast) var(--motion-ease), transform var(--motion-fast) var(--motion-ease); }
+
+/* 3. Card lift, icon nudge and detail-link feedback. */
+.reference-refresh .facility-card { transition: transform var(--motion-base) var(--motion-ease), box-shadow var(--motion-base) var(--motion-ease), border-color var(--motion-base) var(--motion-ease); }
+.reference-refresh .reference-facility-icon, .reference-refresh .reference-detail-link span { transition: transform var(--motion-base) var(--motion-ease); }
+@media (hover: hover) {
+  .reference-refresh .site-header .navigation a:not(.nav-account):hover::after { transform: scaleX(1); }
+  .reference-refresh .site-header .navigation .nav-account:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(11, 128, 123, .24); }
+  .reference-refresh .footer-project-links a:hover { transform: translateY(-1px); }
+  .reference-refresh .facility-card:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(19, 63, 68, .1); border-color: #9fc4b8; }
+  .reference-refresh .facility-card:hover .reference-facility-icon { transform: rotate(-8deg) scale(1.08); }
+  .reference-refresh .facility-card:hover .reference-detail-link span { transform: translateX(4px); }
+  .reference-refresh .button:hover:not(:disabled) { transform: translateY(-1px); }
+  .reference-refresh .reference-detail-link:hover span, .reference-refresh .map-location-card:hover .button { transform: translateX(3px); }
+}
+.reference-refresh .button { transition: transform var(--motion-fast) var(--motion-ease), background-color var(--motion-fast) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease), box-shadow var(--motion-fast) var(--motion-ease); }
+.reference-refresh .button:active:not(:disabled) { transform: translateY(0) scale(.98); }
+.reference-refresh a:not(.button):active { opacity: .72; }
+
+/* 6. Focus, loading and disclosure feedback. */
+.reference-refresh :is(input:not([type=hidden]):not([type=checkbox]):not([type=radio]), select, textarea) { transition: border-color var(--motion-fast) var(--motion-ease), box-shadow var(--motion-fast) var(--motion-ease), background-color var(--motion-fast) var(--motion-ease); }
+.reference-refresh :is(input:not([type=hidden]):not([type=checkbox]):not([type=radio]), select, textarea):focus { border-color: #0b807b; box-shadow: 0 0 0 3px rgba(11, 128, 123, .13); }
+.reference-refresh .reference-search summary span { display: inline-block; transition: transform var(--motion-base) var(--motion-ease); }
+.reference-refresh .reference-search[open] summary span { transform: rotate(90deg); }
+.reference-refresh details[open] > :is(form, .info-card, .mutation-form) { animation: sa-disclosure var(--motion-base) var(--motion-ease) both; }
+.reference-refresh .button-spinner { display: inline-block; width: 13px; height: 13px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: sa-spin 700ms linear infinite; vertical-align: -2px; margin-inline-end: 7px; }
+
+/* 5. Map: quiet marker pulse, popup fade and active panel transition. */
+.facility-map-pin .map-pin-pulse { position: absolute; left: 1px; top: 1px; width: 34px; height: 34px; border: 2px solid currentColor; border-radius: 50%; opacity: 0; pointer-events: none; animation: sa-pulse 3s ease-out infinite; }
+.facility-map-pin .map-pin-pulse:nth-child(2) { animation-delay: 1.5s; }
+.leaflet-popup-content-wrapper { animation: sa-popup var(--motion-base) var(--motion-ease) both; }
+.reference-refresh .map-location-card { transition: transform var(--motion-base) var(--motion-ease), box-shadow var(--motion-base) var(--motion-ease), border-color var(--motion-base) var(--motion-ease); }
+.reference-refresh .map-location-card[data-active="true"] { transform: translateY(-2px); border-color: #8fbbae; box-shadow: 0 10px 24px rgba(11, 128, 123, .12); animation: sa-popup var(--motion-base) var(--motion-ease) both; }
+
+/* 7. Route-keyed page fade. No fetch, no remount of the layout or its CSRF seed. */
+.page-transition[data-motion="on"] { animation: sa-page var(--motion-enter) var(--motion-ease) both; }
+
+/* 6. Toast viewport stays inside the viewport and never blocks interaction. */
+.toast-viewport { position: fixed; inset-inline-end: clamp(12px, 3vw, 28px); inset-block-end: clamp(12px, 3vw, 28px); z-index: 60; display: grid; gap: 8px; width: min(360px, calc(100vw - 24px)); pointer-events: none; }
+.toast { pointer-events: auto; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid #cfe0d9; border-radius: 12px; background: #fff; box-shadow: 0 12px 30px rgba(18, 55, 60, .16); color: #1c4147; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+.toast-error { border-color: #e0bdb5; }
+.toast-mark { display: inline-grid; place-items: center; width: 24px; height: 24px; flex-shrink: 0; border-radius: 50%; background: #e4f2ec; color: #0b6f65; font-weight: 750; }
+.toast-error .toast-mark { background: #fbeae6; color: #8d4a3f; }
+
+/* Reveal fallback: content is readable before hydration and without JS. */
+[data-reveal="pending"] { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reference-refresh [data-reveal] { opacity: 1 !important; transform: none !important; }
+  .reference-refresh [data-motion="on"] { animation: none !important; }
+  .reference-refresh .toast-viewport * { animation: none !important; }
+}

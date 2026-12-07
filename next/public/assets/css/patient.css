@@ -1,0 +1,130 @@
+/* Ruang pasien mengikuti referensi: header ringkas, tanpa sidebar. */
+.patient-shell { display: block; width: calc(100% - 64px); max-width: 1180px; min-height: calc(100vh - 64px); margin: 32px auto; border-radius: 24px; }
+.patient-shell .dashboard-main { min-height: inherit; display: flex; flex-direction: column; }
+.patient-shell .dashboard-topbar { padding: 24px 30px; min-height: 88px; border-radius: 24px 24px 0 0; gap: 20px; }
+.patient-brand-row { display: flex; align-items: center; gap: 25px; min-width: 0; }
+.patient-shell .patient-brand { display: inline-flex; gap: 10px; align-items: center; font-size: 15px; letter-spacing: -.3px; min-height: 44px; }
+.patient-brand img { width: 34px; height: 34px; }
+.patient-shell .role-chip { background: #e5f3f1; color: #076c66; font-size: 9px; padding: 8px 13px; }
+.patient-account { text-decoration: none; color: var(--ink); min-height: 44px; }
+.patient-account:hover { color: var(--primary-dark); text-decoration: underline; }
+.patient-account > span:last-child { max-width: 180px; overflow-wrap: anywhere; }
+.patient-shell .account-avatar { width: 30px; height: 30px; font-size: 11px; }
+.patient-shell .topbar-logout .button { min-width: 88px; font-size: 11px; background: #fff; border-color: #bdcfd5; }
+.patient-shell .dashboard-content { width: 100%; max-width: none; margin: 0; padding: 16px 30px 30px; flex: 1; }
+.patient-shell .dashboard-content > .container { width: 100%; padding-inline: 0; }
+.patient-welcome { margin: 5px 0 20px; }
+.patient-welcome h1 { font-size: 25px; font-weight: 700; letter-spacing: -.5px; margin: 0 0 8px; overflow-wrap: anywhere; }
+.patient-welcome p { font-size: 12px; color: var(--muted); margin: 0; }
+.patient-welcome .demo-badge { margin-top: 12px; }
+.patient-search-bar { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr) auto; align-items: center; gap: 24px; border: 1px solid #d5e3e7; background: #f6fafa; border-radius: 16px; padding: 17px 20px; margin-bottom: 25px; }
+.patient-search-bar .form-field { gap: 5px; }
+.patient-search-bar .form-field > label { font-size: 9px; text-transform: uppercase; letter-spacing: .3px; color: #47656f; }
+.patient-search-bar .form-field + .form-field { padding-left: 24px; border-left: 1px solid var(--border); }
+.patient-search-bar input:not([type=checkbox]), .patient-search-bar select { min-height: 44px; font-size: 13px; padding: 9px 10px; background: #fff; border: 1px solid #93adb5; border-radius: 8px; }
+.patient-search-bar .button { min-width: 104px; min-height: 46px; }
+.patient-home-grid { display: grid; grid-template-columns: minmax(0,1.8fr) minmax(0,1fr); gap: 22px; align-items: start; }
+.patient-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 17px; min-height: 30px; }
+.patient-section-heading h2 { font-size: 14px; margin: 0; font-weight: 700; }
+.patient-section-heading h2 span { color: var(--muted); font-size: 11px; font-weight: 400; }
+.patient-section-heading > a { font-size: 10px; flex-shrink: 0; min-height: 44px; display: inline-flex; align-items: center; }
+.patient-facility-list { display: grid; gap: 16px; }
+.patient-facility-card { display: flex; align-items: center; gap: 18px; border: 1px solid #d5e3e7; border-radius: 15px; padding: 22px 18px; }
+.patient-facility-symbol { display: grid; place-items: center; flex-shrink: 0; width: 58px; height: 65px; border-radius: 13px; color: #087b77; background: #e4f3f0; font-size: 11px; font-weight: 700; }
+.patient-facility-symbol.symbol-klinik { color: #256988; background: #e6f1fa; }
+.patient-facility-symbol.symbol-rumah_sakit { color: #805719; background: #fff3dd; }
+.patient-facility-copy { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.patient-facility-copy h3 { font-size: 14px; font-weight: 700; line-height: 1.5; margin: 0 0 7px; }
+.patient-facility-copy p { font-size: 10px; line-height: 1.7; color: #526e79; margin: 3px 0; }
+.patient-facility-tags { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-top: 9px; }
+.patient-service-count { display: inline-flex; border-radius: 999px; padding: 4px 9px; background: #fff3dd; color: #7c510c; font-size: 9px; font-weight: 600; }
+.patient-facility-tags .demo-badge { font-size: 8px; }
+.patient-facility-card > .button { flex-shrink: 0; min-width: 103px; min-height: 44px; font-size: 10px; padding: 10px 14px; }
+.patient-facility-card:has(.symbol-klinik) > .button { background: #327fa3; border-color: #327fa3; }
+.patient-facility-card:has(.symbol-klinik) > .button:hover { background: #256583; border-color: #256583; }
+.patient-home-aside { display: grid; gap: 18px; padding-top: 5px; }
+.patient-active-card, .patient-help-card { padding: 24px 21px; border-radius: 16px; }
+.patient-active-card { background: #e4f3f0; }
+.patient-help-card { border: 1px solid #d5e3e7; }
+.patient-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.patient-shell .eyebrow { font-size: 9px; letter-spacing: .25px; text-transform: uppercase; }
+.patient-active-card h2 { font-size: 23px; letter-spacing: -.5px; font-weight: 700; margin: 17px 0 9px; }
+.patient-active-card h2.patient-active-number { font-size: 32px; }
+.patient-active-card p, .patient-help-card p { font-size: 11px; line-height: 1.8; color: #486671; margin-bottom: 10px; }
+.patient-active-card .patient-ticket-note { font-size: 9px; margin-top: 14px; }
+.patient-active-card .text-link { font-size: 10px; display: inline-flex; align-items: center; min-height: 44px; }
+.patient-help-card h2 { font-size: 15px; margin: 16px 0 10px; font-weight: 700; }
+.patient-help-card .button { width: 100%; min-height: 44px; background: #fff; border-color: #bdcfd5; font-size: 11px; }
+.patient-disclaimer { font-size: 10px; color: var(--muted); margin: 18px 0 0; }
+.patient-reset, .patient-back { display: inline-flex; align-items: center; min-height: 44px; font-size: 11px; }
+.patient-shell .dashboard-footer { margin-top: 8px; padding: 18px 30px 25px; border-top: 1px solid #edf2f3; font-size: 9px; }
+.patient-footer-nav { display: flex; flex-wrap: wrap; gap: 8px 23px; margin-bottom: 8px; }
+.patient-footer-nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 11px; text-decoration: none; }
+.patient-footer-nav a:hover { text-decoration: underline; }
+.patient-detail-grid { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); gap: 22px; align-items: start; margin-top: 25px; }
+.patient-detail-main { display: grid; gap: 16px; min-width: 0; }
+.patient-info-card, .patient-registration-card { border: 1px solid #d5e3e7; border-radius: 16px; padding: 24px; min-width: 0; }
+.patient-registration-card { background: #f6fafa; }
+.patient-registration-card > h2, .patient-explanation > h2 { font-size: 18px; margin: 0 0 11px; font-weight: 700; }
+.patient-explanation > h2 { margin-top: 16px; }
+.patient-registration-card p, .patient-explanation p { color: var(--muted); font-size: 11px; line-height: 1.8; }
+.patient-registration-card .form-field > label { text-transform: uppercase; font-size: 9px; }
+.patient-registration-card .form-field input, .patient-registration-card .form-field select { font-size: 13px; min-width: 0; }
+.patient-registration-card small { font-size: 10px; color: var(--muted); }
+.patient-registration-card .queue-form { gap: 20px; }
+.patient-registration-card .queue-form > .button { width: 100%; }
+.patient-facility-data { display: grid; gap: 19px; margin: 23px 0; }
+.patient-facility-data dt { font-size: 10px; color: #385961; font-weight: 700; }
+.patient-facility-data dd { font-size: 12px; margin: 7px 0 0; overflow-wrap: anywhere; }
+.patient-small-heading { font-size: 11px; font-weight: 700; margin: 18px 0 12px; }
+.patient-service-pills { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.patient-service-pills a { display: inline-flex; align-items: center; padding: 9px 12px; min-height: 44px; border-radius: 13px; font-size: 11px; color: #096b65; background: #e5f3ef; text-decoration: none; }
+.patient-service-pills li:nth-child(2n) a { background: #e9f3fa; color: #235c7c; }
+.patient-service-pills li:nth-child(3n) a { background: #f0ecfa; color: #62478b; }
+.patient-inline-notice { padding: 18px; background: #fff3df; border-radius: 12px; margin: 20px 0 14px; font-size: 11px; color: #725014; }
+.patient-inline-notice p { font-size: 10px; margin: 7px 0 0; color: #725014; }
+.patient-registration-card > .text-link, .patient-explanation > .text-link { font-size: 11px; display: inline-flex; align-items: center; min-height: 44px; }
+.patient-shell .queue-layout { grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); align-items: start; }
+.patient-shell .queue-layout > .dashboard-panel { margin-top: 0; }
+.patient-shell .dashboard-welcome { display: block; }
+.patient-shell .dashboard-welcome > h1 { font-size: 25px; }
+.patient-shell .queue-ticket { background: #e4f3f0; border-color: #d3e9e3; }
+.patient-booking-title { font-size: 21px; margin: 18px 0 10px; }
+.patient-registration-card .patient-manage-title { font-size: 17px; margin: 24px 0 14px; }
+.patient-registration-card .queue-ticket h2 { font-size: 18px; margin-top: 0; }
+.patient-registration-card .queue-ticket .queue-number { font-size: 40px; color: var(--ink); margin: 20px 0 10px; line-height: 1.1; }
+@media (max-width: 900px) {
+    .patient-shell { width: calc(100% - 32px); margin: 16px auto; min-height: calc(100vh - 32px); }
+    .patient-home-grid { grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); gap: 18px; }
+    .patient-facility-card { flex-wrap: wrap; }
+    .patient-facility-card > .button { margin-left: auto; }
+    .patient-facility-copy { flex-basis: calc(100% - 80px); }
+    .patient-brand-row { gap: 14px; }
+}
+@media (max-width: 700px) {
+    .patient-shell { width: calc(100% - 20px); margin: 10px auto; border: 1px solid var(--border); border-radius: 18px; }
+    .patient-shell .dashboard-topbar { flex-wrap: wrap; padding: 17px 18px; border-radius: 18px 18px 0 0; gap: 12px; }
+    .patient-brand-row { flex-basis: 100%; gap: 14px; }
+    .patient-shell .patient-brand { font-size: 13px; }
+    .patient-brand img { width: 29px; height: 29px; }
+    .patient-shell .topbar-account { flex-basis: 100%; justify-content: space-between; margin-left: 0; gap: 16px; }
+    .patient-shell .topbar-logout { margin-left: 0; }
+    .patient-shell .topbar-logout .button { min-width: 61px; padding-inline: 12px; }
+    .patient-account > span:last-child { max-width: 180px; }
+    .patient-shell .dashboard-content { padding: 15px 18px 23px; }
+    .patient-welcome h1 { font-size: 23px; }
+    .patient-search-bar { grid-template-columns: minmax(0,1fr); gap: 15px; padding: 18px; }
+    .patient-search-bar .form-field + .form-field { border: 0; padding-left: 0; }
+    .patient-search-bar input:not([type=checkbox]), .patient-search-bar select, .patient-registration-card .form-field input, .patient-registration-card .form-field select { font-size: 16px; }
+    .patient-home-grid, .patient-detail-grid, .patient-shell .queue-layout { grid-template-columns: minmax(0,1fr); }
+    .patient-home-aside { padding-top: 0; }
+    .patient-shell .dashboard-footer { padding: 16px 18px; }
+    .patient-section-heading { flex-wrap: wrap; gap: 3px 10px; }
+    .patient-facility-card { padding: 19px 15px; gap: 14px; }
+    .patient-facility-symbol { width: 44px; height: 54px; border-radius: 11px; }
+    .patient-facility-copy { flex-basis: calc(100% - 60px); }
+    .patient-facility-copy h3 { font-size: 14px; }
+    .patient-facility-card > .button { width: 100%; margin: 5px 0 0; }
+    .patient-info-card, .patient-registration-card { padding: 22px 19px; }
+}
+@media (prefers-reduced-motion: reduce) { .patient-shell * { scroll-behavior: auto; } }

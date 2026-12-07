@@ -1,0 +1,228 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  pasien
+  petugas
+  admin
+}
+
+enum FacilityType {
+  puskesmas
+  klinik
+  rumah_sakit
+}
+
+enum QueueStatus {
+  menunggu
+  dipanggil
+  selesai
+  dibatalkan
+}
+
+model User {
+  id             BigInt        @id @default(autoincrement())
+  name           String        @db.VarChar(120)
+  email          String        @unique(map: "uq_users_email") @db.VarChar(190)
+  password       String        @db.VarChar(255)
+  role           Role          @default(pasien)
+  isActive       Boolean       @default(true) @map("is_active")
+  rowVersion     Int           @default(1) @map("row_version")
+  sessionVersion Int           @default(1) @map("session_version")
+  createdAt      DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime      @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+  queues         QueueTicket[]
+  activities     ActivityLog[]
+  assignments    FacilityStaff[]
+  sessions       Session[]
+
+  @@index([role, isActive], map: "idx_users_role_active")
+  @@map("users")
+}
+
+model Facility {
+  id                    BigInt       @id @default(autoincrement())
+  name                  String       @db.VarChar(180)
+  type                  FacilityType
+  address               String
+  district              String       @db.VarChar(80)
+  phone                 String?      @db.VarChar(30)
+  operatingHours        String?      @map("operating_hours")
+  latitude              Decimal?     @db.Decimal(10, 7)
+  longitude             Decimal?     @db.Decimal(10, 7)
+  description           String
+  isActive              Boolean      @default(true) @map("is_active")
+  isDemo                Boolean      @default(true) @map("is_demo")
+  sourceUrl             String?      @map("source_url") @db.VarChar(2048)
+  verifiedAt            DateTime?    @map("verified_at") @db.Timestamptz(3)
+  coordinateSourceUrl   String?      @map("coordinate_source_url") @db.VarChar(2048)
+  coordinatesVerifiedAt DateTime?    @map("coordinates_verified_at") @db.Timestamptz(3)
+  rowVersion            Int          @default(1) @map("row_version")
+  createdAt             DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt             DateTime     @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+  services              HealthService[]
+  assignments           FacilityStaff[]
+  outgoing              FacilityConnection[] @relation("source")
+  incoming              FacilityConnection[] @relation("destination")
+
+  @@unique([name, district], map: "uq_facilities_name_district")
+  @@index([isActive, type, district], map: "idx_facilities_filter")
+  @@index([district], map: "idx_facilities_district")
+  @@map("facilities")
+}
+
+model Category {
+  id          BigInt    @id @default(autoincrement())
+  parentId    BigInt?   @map("parent_id")
+  name        String    @db.VarChar(120)
+  description String?
+  isDemo      Boolean   @default(true) @map("is_demo")
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+  rowVersion  Int       @default(1) @map("row_version")
+  parent      Category? @relation("hierarchy", fields: [parentId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  children    Category[] @relation("hierarchy")
+  services    HealthService[]
+
+  // COALESCE(parent_id, 0), lower(name) unique expression index lives in SQL.
+  @@index([parentId], map: "idx_categories_parent")
+  @@map("categories")
+}
+
+model HealthService {
+  id            BigInt    @id @default(autoincrement())
+  facilityId    BigInt    @map("facility_id")
+  categoryId    BigInt    @map("category_id")
+  name          String    @db.VarChar(150)
+  description   String?
+  dailyCapacity Int?      @map("daily_capacity")
+  sourceUrl     String?   @map("source_url") @db.VarChar(2048)
+  verifiedAt    DateTime? @map("verified_at") @db.Timestamptz(3)
+  rowVersion    Int       @default(1) @map("row_version")
+  isActive      Boolean   @default(true) @map("is_active")
+  isDemo        Boolean   @default(true) @map("is_demo")
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+  facility      Facility  @relation(fields: [facilityId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  category      Category  @relation(fields: [categoryId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  queues        QueueTicket[]
+  counters      QueueCounter[]
+
+  @@unique([facilityId, name], map: "uq_services_facility_name")
+  @@unique([id, facilityId], map: "uq_services_id_facility")
+  @@index([categoryId], map: "idx_services_category")
+  @@index([facilityId, isActive], map: "idx_services_available")
+  @@map("services")
+}
+
+model QueueCounter {
+  id          BigInt   @id @default(autoincrement())
+  facilityId  BigInt   @map("facility_id")
+  serviceId   BigInt   @map("service_id")
+  counterDate DateTime @map("counter_date") @db.Date
+  lastNumber  BigInt   @default(0) @map("last_number")
+  updatedAt   DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+  service     HealthService @relation(fields: [serviceId, facilityId], references: [id, facilityId], onDelete: Restrict, onUpdate: Restrict)
+
+  @@unique([facilityId, serviceId, counterDate], map: "uq_queue_counters_scope")
+  @@index([serviceId, facilityId], map: "idx_counters_service_facility")
+  @@map("queue_counters")
+}
+
+model QueueTicket {
+  id          BigInt      @id @default(autoincrement())
+  userId      BigInt      @map("user_id")
+  facilityId  BigInt      @map("facility_id")
+  serviceId   BigInt      @map("service_id")
+  queueDate   DateTime    @map("queue_date") @db.Date
+  queueNumber BigInt      @map("queue_number")
+  status      QueueStatus @default(menunggu)
+  createdAt   DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime    @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+  user        User        @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  service     HealthService @relation(fields: [serviceId, facilityId], references: [id, facilityId], onDelete: Restrict, onUpdate: Restrict)
+
+  // Active booking and single-called partial unique indexes live in SQL.
+  @@unique([facilityId, serviceId, queueDate, queueNumber], map: "uq_queues_number")
+  @@index([userId, queueDate, status], map: "idx_queues_patient")
+  @@index([facilityId, serviceId, queueDate, status, queueNumber], map: "idx_queues_fifo")
+  @@index([serviceId, facilityId], map: "idx_queues_service_facility")
+  @@map("queues")
+}
+
+model ActivityLog {
+  id                  BigInt    @id @default(autoincrement())
+  userId              BigInt    @map("user_id")
+  activity            String    @db.VarChar(80)
+  description         String
+  entityType          String?   @map("entity_type") @db.VarChar(60)
+  entityId            BigInt?   @map("entity_id")
+  beforeData          Json?     @map("before_data") @db.JsonB
+  afterData           Json?     @map("after_data") @db.JsonB
+  isUndoable          Boolean   @default(false) @map("is_undoable")
+  undoneAt            DateTime? @map("undone_at") @db.Timestamptz(3)
+  undoExpectedVersion Int?      @map("undo_expected_version")
+  createdAt           DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  user                User      @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@index([userId, isUndoable, undoneAt, id], map: "idx_activity_user_stack")
+  @@map("activity_logs")
+}
+
+model FacilityConnection {
+  id            BigInt   @id @default(autoincrement())
+  sourceId      BigInt   @map("source_id")
+  destinationId BigInt   @map("destination_id")
+  distanceKm    Decimal? @map("distance_km") @db.Decimal(8, 3)
+  isDemo        Boolean  @default(true) @map("is_demo")
+  sourceUrl     String?  @map("source_url") @db.VarChar(2048)
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  source        Facility @relation("source", fields: [sourceId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  destination   Facility @relation("destination", fields: [destinationId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@unique([sourceId, destinationId], map: "uq_connections_direction")
+  @@index([destinationId], map: "idx_connections_destination")
+  @@map("facility_connections")
+}
+
+model FacilityStaff {
+  id         BigInt   @id @default(autoincrement())
+  userId     BigInt   @map("user_id")
+  facilityId BigInt   @map("facility_id")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  facility   Facility @relation(fields: [facilityId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@unique([userId, facilityId], map: "uq_staff_assignment")
+  @@index([facilityId], map: "idx_staff_facility")
+  @@map("facility_staff")
+}
+
+model AuthRateLimit {
+  keyHash   String   @id @map("key_hash") @db.Char(64)
+  attempts  Int      @default(0)
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(3)
+
+  @@index([expiresAt], map: "idx_auth_rate_expiry")
+  @@map("auth_rate_limits")
+}
+
+model Session {
+  tokenHash      String   @id @map("token_hash") @db.Char(64)
+  userId         BigInt   @map("user_id")
+  sessionVersion Int      @map("session_version")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  lastSeenAt     DateTime @default(now()) @map("last_seen_at") @db.Timestamptz(3)
+  expiresAt      DateTime @map("expires_at") @db.Timestamptz(3)
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Restrict)
+
+  @@index([userId], map: "idx_sessions_user")
+  @@index([expiresAt], map: "idx_sessions_expiry")
+  @@map("sessions")
+}

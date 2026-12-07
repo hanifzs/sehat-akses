@@ -1,0 +1,58 @@
+/* Patient home cards only; retained patient.css and other roles stay unchanged. */
+.patient-home-panels { --ticket-teal: #0b807b; --ticket-ink: #1c4147; --ticket-muted: #597277; --ticket-border: #d8e3e1; --ticket-amber: #a36211; display: grid; gap: 28px; margin-top: 28px; }
+.patient-home-panels .info-card { margin: 0; padding: 36px 38px; border: 1px solid var(--ticket-border); border-radius: 30px; min-width: 0; }
+.patient-home-panels .patient-active-ticket { background: #fff; box-shadow: 0 10px 34px #1c414704; }
+.patient-ticket-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-bottom: 24px; border-bottom: 1px solid #e6eeeb; }
+.patient-home-panels h2 { margin: 0; font-size: clamp(22px, 2.4vw, 28px); font-weight: 650; line-height: 1.4; letter-spacing: -.5px; color: var(--ticket-ink); }
+.patient-ticket-badge { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; padding: 13px 18px; border-radius: 999px; font-size: 15px; font-weight: 700; line-height: 1.5; }
+.patient-ticket-badge > span { width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
+.patient-ticket-badge-menunggu { color: #87500b; background: #fff3df; }
+.patient-ticket-badge-dipanggil { color: #245f7b; background: #e7f2f9; }
+.patient-ticket-badge-selesai { color: #166a50; background: #e6f4ec; }
+.patient-ticket-badge-dibatalkan { color: #596369; background: #edf0f1; }
+.patient-ticket-content { display: grid; grid-template-columns: minmax(180px, .7fr) minmax(0, 2fr); gap: 48px; align-items: center; padding-block: 32px 30px; }
+.patient-ticket-number-block { min-width: 0; }
+.patient-ticket-label, .patient-ticket-details dt { display: block; color: var(--ticket-muted); text-transform: uppercase; font-size: 13px; font-weight: 700; letter-spacing: 1px; line-height: 1.7; }
+.patient-ticket-number { display: block; color: var(--ticket-teal); font-size: clamp(64px, 7vw, 88px); font-weight: 750; line-height: 1.2; letter-spacing: -4px; font-variant-numeric: tabular-nums; margin: 12px 0 8px; overflow-wrap: anywhere; }
+.patient-ticket-number-block time { display: block; font-size: 16px; color: var(--ticket-muted); line-height: 1.7; }
+.patient-ticket-details { display: grid; gap: 24px; margin: 0; min-width: 0; }
+.patient-ticket-details > div { min-width: 0; }
+.patient-ticket-details dd { margin: 8px 0 0; color: var(--ticket-ink); font-size: 19px; font-weight: 650; line-height: 1.55; overflow-wrap: anywhere; }
+.patient-ticket-progress { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; padding: 26px 0 12px; margin: 0; border-top: 1px solid #e6eeeb; }
+.patient-ticket-progress li { position: relative; display: flex; align-items: center; gap: 9px; min-width: 0; font-size: 13px; line-height: 1.5; color: var(--ticket-muted); }
+.patient-ticket-progress li:not(:last-child)::after { content: ""; position: absolute; left: 16px; right: 0; top: 15px; height: 3px; background: #dce6e3; }
+.patient-step-marker { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%; background: #e3ebe8; color: #53696d; font-size: 12px; font-weight: 700; box-shadow: 0 0 0 4px #fff; }
+.patient-step-label { position: relative; z-index: 1; background: #fff; padding-right: 12px; overflow-wrap: anywhere; }
+.patient-ticket-progress .is-complete .patient-step-marker { background: var(--ticket-teal); color: #fff; }
+.patient-ticket-progress .is-current { color: #1c5959; font-weight: 700; }
+.patient-ticket-progress .is-current:not(.is-complete) .patient-step-marker { background: var(--ticket-amber); color: #fff; box-shadow: 0 0 0 5px #fff3df; }
+.patient-ticket-links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 10px; }
+.patient-home-panels a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: 17px; font-weight: 650; color: #086c68; text-decoration: none; }
+.patient-ticket-links a + a { color: var(--ticket-muted); font-weight: 500; }
+.patient-home-panels a:hover { text-decoration: underline; }
+.patient-home-panels a:focus-visible { outline: 3px solid var(--ticket-amber); outline-offset: 4px; border-radius: 4px; }
+.patient-home-panels .patient-ticket-empty { margin: 28px 0; color: var(--ticket-muted); font-size: 16px; line-height: 1.8; }
+.patient-home-panels .patient-home-help { background: #e6f2ef; }
+.patient-help-symbol { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 19px; background: #fff; color: var(--ticket-teal); margin-bottom: 24px; }
+.patient-home-help p { max-width: 460px; margin: 16px 0 24px; color: var(--ticket-muted); font-size: 18px; line-height: 1.8; }
+@media (max-width: 760px) {
+  .patient-home-panels { gap: 22px; }
+  .patient-home-panels .info-card { padding: 26px 24px; border-radius: 24px; }
+  .patient-ticket-content { grid-template-columns: minmax(150px, .7fr) minmax(0, 1.4fr); gap: 28px; }
+  .patient-ticket-progress li { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .patient-step-label { padding-right: 8px; }
+}
+@media (max-width: 520px) {
+  .patient-ticket-heading { align-items: flex-start; flex-wrap: wrap; gap: 12px; padding-bottom: 20px; }
+  .patient-ticket-badge { font-size: 13px; padding: 9px 13px; }
+  .patient-ticket-content { grid-template-columns: minmax(0, 1fr); gap: 26px; padding-block: 26px; }
+  .patient-ticket-number { font-size: 72px; margin-block: 8px 4px; }
+  .patient-ticket-details { gap: 20px; }
+  .patient-ticket-details dd { font-size: 17px; }
+  .patient-ticket-progress { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 22px 8px; }
+  .patient-ticket-progress li { flex-direction: row; align-items: center; min-height: 48px; }
+  .patient-ticket-progress li:not(:last-child)::after { left: 15px; right: auto; top: 24px; width: 3px; height: 48px; }
+  .patient-ticket-links { flex-direction: column; gap: 2px; }
+  .patient-home-panels a { font-size: 16px; }
+  .patient-home-help p { font-size: 16px; }
+}

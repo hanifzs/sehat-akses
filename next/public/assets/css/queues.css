@@ -1,0 +1,24 @@
+.queue-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.queue-layout .dashboard-panel { min-width: 0; margin-top: 0; }
+.queue-layout h2, .queue-card-list h2 { font-size: 22px; overflow-wrap: anywhere; }
+.queue-form { display: grid; gap: 20px; justify-items: start; margin-top: 24px; }
+.queue-form .form-field { width: 100%; }
+.queue-form .form-field small { display: block; margin-top: 8px; font-size: 12px; line-height: 1.6; }
+.queue-form button { min-height: 44px; }
+.queue-filter { grid-template-columns: minmax(0, 1fr) auto; }
+.queue-operations-filter { grid-template-columns: minmax(0, 2fr) minmax(160px, 1fr) auto; }
+.queue-card-list { list-style: none; margin: 0; padding: 0; }
+.queue-card-list > li { display: flex; justify-content: space-between; align-items: center; gap: 24px; border-top: 1px solid var(--border); padding-block: 24px; }
+.queue-card-list > li:first-child { border-top: 0; }
+.queue-card-list h2, .queue-card-list h3 { margin-block: 8px; }
+.queue-card-list p { font-size: 13px; }
+.queue-card-list .button { flex-shrink: 0; }
+.queue-ticket { border-top: 4px solid var(--primary, #335e38); }
+.queue-number { font-size: clamp(52px, 8vw, 88px); font-weight: 750; letter-spacing: -4px; line-height: 1; margin-block: 24px; overflow-wrap: anywhere; }
+.queue-ticket .detail-data { margin-top: 28px; }
+.queue-callout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; background: #f3f7ef; border-radius: 12px; padding: 24px; margin-block: 24px; }
+.queue-callout h3 { font-size: 24px; margin: 12px 0 0; overflow-wrap: anywhere; }
+.queue-row-action { display: grid; gap: 12px; justify-items: start; flex-shrink: 0; max-width: 270px; }
+.queue-card-list .queue-status, .queue-ticket .queue-status { display: inline-block; }
+@media (max-width: 1000px) { .queue-layout { grid-template-columns: minmax(0, 1fr); } .queue-operations-filter { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .queue-card-list > li { align-items: start; flex-direction: column; } .queue-callout, .queue-filter { grid-template-columns: minmax(0, 1fr); } .queue-row-action { max-width: 100%; } }

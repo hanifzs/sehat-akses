@@ -1,0 +1,17 @@
+/* Preserve existing Sehat Akses defaults after Bootstrap Reboot.
+   Loaded BEFORE app.css so the established component rules still win. */
+:root {
+    --bs-primary: #087f78;
+    --bs-primary-rgb: 8, 127, 120;
+    --bs-link-color: #075e59;
+    --bs-link-hover-color: #075e59;
+    --bs-body-color: #163533;
+    --bs-body-bg: #fbfcfa;
+}
+.container { max-width: none; padding-inline: 0; }
+h2 { font-size: 1.5em; font-weight: 700; line-height: inherit; margin-bottom: .83em; }
+h3 { font-size: 1.17em; font-weight: 700; line-height: inherit; margin-bottom: 1em; }
+p { margin-bottom: 1em; }
+.lead { font-weight: 400; }
+.button.primary:hover, .button.primary:focus { color: #fff; }
+.button.secondary:hover, .button.secondary:focus { color: #075e59; }

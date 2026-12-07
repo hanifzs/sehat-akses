@@ -1,0 +1,8 @@
+.account-list { margin-top: 1.5rem; }
+.account-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.25rem 0; border-top: 1px solid var(--border, #d9e4e0); }
+.account-row > div { min-width: 0; }
+.account-row h3, .account-row p { overflow-wrap: anywhere; margin: 0 0 .5rem; }
+.account-assignment { padding: 1rem 0; border-bottom: 1px solid var(--border, #d9e4e0); }
+.account-assignment summary { cursor: pointer; min-height: 44px; overflow-wrap: anywhere; }
+.account-row .text-link { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 600px) { .account-row { align-items: flex-start; flex-direction: column; } }

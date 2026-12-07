@@ -1,0 +1,185 @@
+/* Reference-image refresh. Original assets and backend contracts are unchanged. */
+body.reference-refresh { background: #f6f8f7; color: #1c4147; }
+.reference-refresh .notice-bar { background: #e8f0ef; color: #526c70; padding-block: 4px; font-size: 11px; }
+.reference-refresh .site-header { background: #f6f8f7; border: 0; }
+.reference-refresh .site-header .header-inner { min-height: 88px; border-bottom: 1px solid #d8e1e0; gap: 28px; }
+.reference-refresh .notice-bar .container, .reference-refresh .site-header .container,
+.reference-refresh .site-footer .container, .reference-refresh .reference-home .container,
+.reference-refresh .reference-login.container { width: 90%; max-width: 1440px; }
+.reference-refresh .site-header .brand { font-size: 25px; letter-spacing: -.7px; gap: 13px; }
+.reference-refresh .site-header .brand img { width: 48px; height: 48px; border-radius: 13px; }
+.reference-refresh .site-header .brand small { font-size: 7px; letter-spacing: 1.4px; margin-top: 5px; }
+.reference-refresh .site-header .navigation { gap: clamp(18px, 3.5vw, 54px); }
+.reference-refresh .site-header .navigation a { font-size: 12px; font-weight: 400; }
+.reference-refresh .site-header .navigation .nav-account { padding: 14px 20px; background: #0b807b; color: #fff; font-weight: 650; border-radius: 12px; }
+.reference-refresh .site-header .navigation .nav-account:hover { background: #096b68; }
+.reference-refresh .reference-home { --primary: #0b807b; --primary-dark: #096b68; }
+.reference-home h1, .reference-home h2, .reference-home h3 { color: #1b4145; font-weight: 700; }
+.reference-home a { color: #096e69; }
+.reference-refresh .reference-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; align-items: center; padding-block: 36px 62px; }
+.reference-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 10px; color: #126e67; font-weight: 750; }
+.reference-eyebrow > span { font-size: 17px; }
+.reference-hero h1 { font-size: clamp(34px, 4.4vw, 64px); line-height: 1.16; letter-spacing: -1.8px; margin: 30px 0 14px; text-wrap: initial; }
+.reference-hero h1 span { color: #0b807b; }
+.reference-hero-copy > p { max-width: 390px; font-size: 15px; line-height: 1.9; color: #587074; margin: 0; }
+.reference-search { margin-top: 12px; max-width: 510px; }
+.reference-search summary { width: fit-content; min-height: 44px; padding: 10px 0; font-size: 12px; font-weight: 650; color: #096e69; cursor: pointer; }
+.reference-search summary span { padding-left: 8px; }
+.reference-search .hero-search { grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 8px; }
+.reference-search .hero-search input, .reference-search .hero-search select { width: 100%; min-width: 0; min-height: 44px; padding: 10px; border: 1px solid #a5bcba; border-radius: 8px; background: #fff; color: #1c4147; }
+.reference-search .hero-search .form-field { min-width: 0; display: grid; gap: 6px; }
+.reference-search .hero-search label { font-size: 12px; }
+.reference-search > p { font-size: 12px; color: #526c70; }
+.health-illustration { width: 100%; position: relative; color: #e9f2ef; }
+.health-illustration svg { display: block; width: 100%; height: auto; }
+.illustration-tag { position: absolute; right: 6%; top: 8%; padding: 14px 18px; border-radius: 14px; background: #fff; color: #1c4147; font-size: 10px; font-weight: 650; }
+.illustration-tag > span { margin-inline: 5px; }
+.illustration-caption { display: flex; align-items: center; gap: 10px; position: absolute; left: 7%; bottom: 8%; border-radius: 13px; background: #fff; padding: 10px 16px; color: #1c4147; }
+.illustration-caption strong, .illustration-caption small { display: block; }
+.illustration-caption strong { font-size: 10px; }
+.illustration-caption small { color: #5c7376; font-size: 9px; margin-top: 3px; }
+.illustration-plus, .reference-facility-icon { display: inline-grid; place-items: center; color: #0b807b; background: #e5f1ed; border-radius: 12px; font-size: 24px; font-weight: 650; flex-shrink: 0; width: 42px; height: 42px; }
+.reference-refresh .reference-featured { padding-block: 12px 48px; }
+.reference-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
+.reference-home .reference-section-heading h2 { margin: 0 0 4px; font-size: 28px; letter-spacing: -.5px; }
+.reference-section-heading p { margin: 0; font-size: 13px; color: #607579; }
+.reference-section-heading > a { flex-shrink: 0; font-size: 12px; font-weight: 650; text-decoration: none; padding-block: 12px; }
+.reference-section-heading > a span { padding-left: 8px; }
+.reference-facility-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.reference-facility-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid #d7e0df; border-radius: 14px; background: #fff; padding: 22px 18px 16px; }
+.reference-facility-heading { display: flex; align-items: flex-start; gap: 14px; }
+.reference-facility-heading > div { min-width: 0; }
+.reference-home .reference-facility-card h3 { font-size: 14px; line-height: 1.5; margin: 2px 0 5px; letter-spacing: 0; text-wrap: initial; }
+.reference-facility-card h3 a { text-decoration: none; color: #25474b; }
+.reference-facility-card h3 a:hover { text-decoration: underline; }
+.reference-facility-heading p { font-size: 11px; color: #647a7e; margin: 0; line-height: 1.7; }
+.reference-service-tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 25px 0 8px; }
+.reference-service-tags span { border-radius: 24px; background: #f0f6f3; color: #526e6c; padding: 7px 12px; font-size: 10px; overflow-wrap: anywhere; }
+.reference-detail-link { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; margin-top: auto; width: fit-content; text-decoration: none; font-weight: 650; font-size: 11px; }
+.reference-map-band { background: #e9f3f0; margin-top: 4px; }
+.reference-map-grid { display: grid; grid-template-columns: 1fr 1.65fr; gap: 7%; align-items: center; padding-block: 36px; }
+.reference-home .reference-map-grid h2 { font-size: 29px; line-height: 1.3; margin: 24px 0 16px; letter-spacing: -.4px; }
+.reference-map-grid p { max-width: 300px; font-size: 13px; line-height: 1.9; color: #5a7376; }
+.reference-map-grid a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 10px; text-decoration: none; font-size: 12px; font-weight: 650; }
+.reference-map-grid figure { margin: 0; min-width: 0; }
+.map-illustration { width: 100%; height: auto; display: block; }
+.reference-map-grid figcaption { color: #58716f; font-size: 10px; text-align: right; padding-right: 18px; }
+.reference-refresh .reference-steps { padding-block: 58px 64px; }
+.reference-steps > ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; padding: 0; margin: 32px 0 48px; list-style: none; }
+.reference-steps li { border-top: 1px solid #d6e1df; padding-top: 16px; }
+.reference-steps li > span { font-size: 11px; font-weight: 750; color: #0b807b; }
+.reference-home .reference-steps h3 { font-size: 14px; margin: 14px 0 8px; letter-spacing: 0; }
+.reference-steps li p { font-size: 12px; color: #5b7377; line-height: 1.8; }
+.reference-bottom-cta { background: #153f49; border-radius: 18px; padding: 30px 34px; display: flex; justify-content: space-between; gap: 28px; align-items: center; }
+.reference-home .reference-bottom-cta h2 { margin: 0 0 8px; font-size: 22px; letter-spacing: -.3px; color: #fff; }
+.reference-bottom-cta p { margin: 0; font-size: 13px; color: #d5e5e5; }
+.reference-bottom-cta .button { background: #fff; color: #095e5b; border: 1px solid #fff; flex-shrink: 0; min-width: 180px; gap: 14px; }
+.reference-bottom-cta .button:hover { background: #e5f1ed; }
+.reference-refresh .site-footer { background: #e8f0ef; border-top: 1px solid #dbe5e2; padding-block: 28px; }
+.reference-footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.reference-footer-inner > p { font-size: 11px; margin: 0; color: #5b7478; }
+.reference-refresh .site-footer .footer-project-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; }
+.reference-refresh .site-footer .footer-project-links a { font-size: 11px; color: #526f73; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.reference-refresh .site-footer .footer-project-links a:hover { color: #095e5b; text-decoration: underline; }
+.reference-refresh .reference-login { padding-block: 28px 34px; min-height: 0; }
+.reference-login .login-shell { max-width: none; min-height: 610px; grid-template-columns: 1fr 1fr; border-radius: 26px; border-color: #d1ddda; }
+.reference-login .login-story { padding: 32px 40px 38px; background: #0b5757; }
+.reference-login .login-story-brand { gap: 14px; font-size: 23px; }
+.login-brand-cross { display: grid; place-items: center; border-radius: 13px; width: 46px; height: 46px; background: #fff; flex-shrink: 0; }
+.login-brand-cross svg { display: block; }
+.reference-login .login-story-copy { margin-top: 44px; }
+.reference-login .login-story-eyebrow { font-size: 10px; letter-spacing: .2px; color: #b9dfd9; }
+.reference-login .login-story-copy h2 { font-size: clamp(27px, 2.6vw, 39px); margin: 24px 0 10px; letter-spacing: -.6px; line-height: 1.2; }
+.reference-login .login-story-copy h2 > span { color: #9fd7cd; }
+.reference-login .login-story-copy p { color: #deefeb; margin: 0; font-size: 14px; }
+.reference-login .login-story-visual { display: flex; flex: 1; align-items: end; padding: 32px 0 0; }
+.reference-login .health-illustration-compact { color: #0c6262; background: #0c6262; height: 250px; border-radius: 24px; }
+.reference-login .health-illustration-compact svg { width: 100%; height: 100%; }
+.reference-login .login-panel { padding: 28px 42px 38px; align-self: start; }
+.reference-login .login-panel > .eyebrow { font-size: 10px; letter-spacing: .1px; color: #0b746d; }
+.reference-login .login-panel h1 { font-size: clamp(26px, 2.3vw, 34px); letter-spacing: -.7px; line-height: 1.2; margin: 12px 0; }
+.reference-login .login-form { margin: 0; gap: 22px; }
+.reference-login .login-role-picker legend { font-size: 13px; margin-bottom: 5px; }
+.reference-login .login-role-options { gap: 16px; }
+.reference-login .login-role-card { position: relative; min-height: 76px; padding: 10px 8px 8px; border-radius: 12px; gap: 3px; border-color: #c5d4d1; }
+.reference-login .login-role-card strong { font-size: 14px; }
+.reference-login .login-role-icon { padding: 0; color: #0b807b; }
+.reference-login .login-role-icon svg { width: 24px; height: 24px; }
+.reference-login .login-role-selected { position: absolute; top: 5px; right: 8px; font-size: 10px; }
+.reference-login .login-role-option input:checked + .login-role-card { background: #0b807b; box-shadow: none; }
+.reference-login .login-role-help { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.reference-login .login-form .form-field label { display: grid; gap: 4px; font-size: 13px; }
+.reference-login .login-form input:not([type=radio]):not([type=hidden]) { min-height: 44px; border: 1px solid #bdceca; border-radius: 9px; background: #fbfdfc; font-size: 13px; font-weight: 400; }
+.reference-login .login-form input::placeholder { color: #587175; opacity: 1; }
+.reference-login .login-form .button { margin: -5px 0 0; min-height: 48px; background: #0b807b; border-color: #0b807b; border-radius: 10px; font-size: 14px; }
+.reference-login .login-register { text-align: center; font-size: 12px; color: #587176; margin: 16px 0 0; }
+.reference-login .login-register a { display: inline-block; color: #3e5e62; padding: 8px 0; margin-left: 4px; }
+.reference-login .login-back { display: block; text-align: center; font-size: 11px; color: #547276; padding-block: 10px; }
+@media (min-width: 1500px) {
+  .reference-login .login-shell { min-height: 636px; }
+  .reference-login .login-story { padding: 32px 42px 44px; }
+  .reference-login .login-story-copy { margin-top: 40px; }
+  .reference-login .login-story-visual { padding-top: 32px; }
+}
+@media (max-width: 1000px) {
+  .reference-refresh .site-header .navigation { gap: 16px; }
+  .reference-refresh .site-header .header-inner { gap: 20px; }
+  .reference-refresh .reference-hero { gap: 5%; }
+  .reference-facility-grid { gap: 14px; }
+  .reference-facility-heading { gap: 10px; }
+  .reference-facility-icon { width: 36px; height: 36px; }
+  .reference-login .login-story, .reference-login .login-panel { padding-inline: 26px; }
+  .reference-login .login-role-options { gap: 10px; }
+  .reference-footer-inner { align-items: start; }
+}
+@media (max-width: 800px) {
+  .reference-refresh .site-header .header-inner { flex-wrap: wrap; padding-block: 16px; }
+  .reference-refresh .site-header .navigation { margin: 0; width: 100%; }
+  .reference-login .login-shell { grid-template-columns: 1fr; max-width: 620px; min-height: 0; }
+  .reference-login .login-story { padding: 26px; }
+  .reference-login .login-story-copy { margin-top: 24px; }
+  .reference-login .login-story-copy h2 { font-size: 30px; margin-top: 14px; }
+  .reference-login .login-story-copy p { display: block; }
+  .reference-login .login-story-visual { display: none; }
+  .reference-login .login-panel { padding: 30px 26px; }
+  .reference-refresh .reference-hero { grid-template-columns: 1fr; gap: 28px; padding-block: 32px 40px; }
+  .reference-hero-copy { max-width: 560px; }
+  .reference-hero h1 { font-size: clamp(36px, 7vw, 54px); margin-top: 20px; }
+  .reference-hero > .health-illustration { max-width: 600px; justify-self: center; }
+  .reference-facility-grid { grid-template-columns: 1fr; }
+  .reference-facility-card { padding: 20px; }
+  .reference-service-tags { margin-top: 18px; }
+  .reference-map-grid { grid-template-columns: 1fr; gap: 20px; }
+  .reference-map-grid p { max-width: 420px; }
+  .reference-map-grid figure { max-width: 680px; width: 100%; justify-self: center; }
+  .reference-footer-inner { flex-direction: column; gap: 6px; }
+}
+@media (max-width: 500px) {
+  .reference-refresh .notice-bar .container, .reference-refresh .site-header .container,
+  .reference-refresh .site-footer .container, .reference-refresh .reference-home .container,
+  .reference-refresh .reference-login.container { width: calc(100% - 36px); }
+  .reference-refresh .site-header .brand { font-size: 23px; }
+  .reference-refresh .site-header .brand img { width: 42px; height: 42px; }
+  .reference-refresh .site-header .navigation { gap: 4px 16px; }
+  .reference-refresh .site-header .navigation a { min-height: 44px; }
+  .reference-home .reference-section-heading h2 { font-size: 25px; }
+  .reference-section-heading { align-items: start; gap: 12px; }
+  .reference-section-heading p { font-size: 12px; }
+  .reference-section-heading > a { font-size: 11px; }
+  .reference-home .reference-map-grid h2 { font-size: 28px; }
+  .reference-steps > ol { grid-template-columns: 1fr; gap: 20px; margin-bottom: 30px; }
+  .reference-steps li p { margin-bottom: 0; }
+  .reference-refresh .reference-steps { padding-block: 40px; }
+  .reference-bottom-cta { flex-direction: column; align-items: stretch; padding: 25px; gap: 22px; }
+  .reference-home .reference-bottom-cta h2 { font-size: 23px; line-height: 1.4; }
+  .reference-login .login-story, .reference-login .login-panel { padding-inline: 22px; }
+  .reference-login .login-role-options { gap: 8px; }
+  .reference-login .login-role-card { min-height: 76px; padding-inline: 4px; }
+  .reference-login .login-role-card strong { font-size: 13px; }
+  .reference-login .login-role-selected { right: 5px; }
+  .illustration-tag { padding: 10px 13px; font-size: 9px; }
+  .illustration-caption { padding: 8px 10px; gap: 7px; }
+  .illustration-caption strong { font-size: 9px; }
+  .illustration-caption small { font-size: 8px; }
+  .illustration-plus { width: 30px; height: 30px; font-size: 22px; }
+}

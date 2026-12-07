@@ -1,0 +1,22 @@
+<section class="patient-welcome"><h1>Halo, <?= e($viewer['name']) ?></h1><p>Layanan kesehatan yang kamu cari ada di sini.</p></section>
+<form class="patient-search-bar" method="get" action="<?= e(url('dashboard/pasien')) ?>" aria-label="Cari layanan atau fasilitas">
+    <div class="form-field"><label for="patient-q">Layanan atau fasilitas</label><input id="patient-q" name="q" type="search" maxlength="120" value="<?= e($filters['q']) ?>" placeholder="Contoh: layanan gigi, Puskesmas…"></div>
+    <div class="form-field"><label for="patient-district">Wilayah</label><select id="patient-district" name="district"><option value="">Semua kecamatan</option><?php foreach (App\Helpers\CatalogValidator::DISTRICTS as $district): ?><option <?= $filters['district'] === $district ? 'selected' : '' ?>><?= e($district) ?></option><?php endforeach; ?></select></div>
+    <button class="button primary" type="submit">Cari</button>
+</form>
+<div class="patient-home-grid">
+    <section class="patient-results" aria-labelledby="patient-results-title"><div class="patient-section-heading"><h2 id="patient-results-title">Fasilitas yang sesuai <span>(<?= e($total) ?>)</span></h2><a class="text-link" href="<?= e(url('peta', ['q' => '', 'district' => $filters['district']])) ?>">Lihat peta wilayah</a></div>
+        <?php if (!$matchedFacilities): ?><div class="empty-state"><h3>Belum ada fasilitas yang sesuai.</h3><p>Coba nama layanan, fasilitas, atau kecamatan lain.</p><a class="text-link" href="<?= e(url('dashboard/pasien')) ?>">Reset pencarian →</a></div><?php endif; ?>
+        <div class="patient-facility-list"><?php foreach ($matchedFacilities as $facility): ?>
+            <article class="patient-facility-card"><span class="patient-facility-symbol <?= e('symbol-' . $facility['type']) ?>" aria-hidden="true"><?= e(['puskesmas' => 'PK', 'klinik' => 'KL', 'rumah_sakit' => 'RS'][$facility['type']]) ?></span><div class="patient-facility-copy"><h3><?= e($facility['name']) ?></h3><p><?= e($facility['address'] ?: 'Alamat belum tersedia') ?> · Kecamatan <?= e($facility['district']) ?></p><p class="patient-service-names"><?= e($facility['service_names'] ?: 'Belum ada layanan aktif yang tercatat.') ?></p><div class="patient-facility-tags"><span class="patient-service-count"><?= e($facility['service_count']) ?> layanan</span><?php if ($facility['is_demo']): ?><span class="demo-badge">DEMO</span><?php endif; ?></div></div><a class="button primary" href="<?= e(url('fasilitas/detail', ['id' => $facility['id']])) ?>" aria-label="Lihat detail <?= e($facility['name']) ?>">Lihat detail</a></article>
+        <?php endforeach; ?></div>
+        <?php $paginationPath = 'dashboard/pasien'; require PROJECT_ROOT . '/app/Views/partials/pagination.php'; ?>
+        <?php if ($filters['q'] !== '' || $filters['district'] !== ''): ?><a class="text-link patient-reset" href="<?= e(url('dashboard/pasien')) ?>">Reset pencarian →</a><?php endif; ?>
+        <p class="patient-disclaimer">Fasilitas berlabel DEMO adalah contoh akademik, bukan fasilitas kesehatan nyata.</p>
+    </section>
+    <aside class="patient-home-aside" aria-label="Antrean dan bantuan"><section class="patient-active-card"><div class="patient-card-heading"><span class="eyebrow">Antrean aktif</span><?php if ($activeQueue): ?><span class="queue-status status-<?= e($activeQueue['status']) ?>"><?= e(ucfirst($activeQueue['status'])) ?></span><?php endif; ?></div>
+        <?php if (!$activeQueue): ?><h2>Belum ada antrean.</h2><p>Pilih fasilitas dan layanan untuk mengambil nomor simulasi.</p><?php else: ?><h2 class="patient-active-number">No. <?= e(str_pad((string) $activeQueue['queue_number'], 3, '0', STR_PAD_LEFT)) ?></h2><p><?= e($activeQueue['service_name']) ?> · <?= e($activeQueue['facility_name']) ?></p><p>Tanggal <?= e($activeQueue['queue_date']) ?></p><a class="text-link" href="<?= e(url('antrean/detail', ['id' => $activeQueue['id']])) ?>">Lihat tiket #<?= e($activeQueue['queue_number']) ?> →</a><?php endif; ?>
+        <p class="patient-ticket-note">Simulasi saja · tanpa estimasi waktu tunggu.</p><a class="text-link" href="<?= e(url('antrean/saya')) ?>">Antrean & riwayat saya →</a></section>
+        <section class="patient-help-card"><span class="eyebrow">Butuh bantuan?</span><h2>Cara menggunakan</h2><p>Pilih fasilitas, pilih layanan dan tanggal, lalu konfirmasi antrean simulasi.</p><a class="button secondary" href="<?= e(url('cara-kerja')) ?>">Lihat panduan</a></section>
+    </aside>
+</div>
