@@ -34,15 +34,21 @@ Dependency/build tidak disertakan; jalankan instalasi sesuai README.
 
 ## Luaran lain sesuai lembar penilaian
 
-Source dan dokumentasi saja belum melengkapi seluruh pengumpulan:
+Status terkini **10 Desember 2026**: kelima luaran sudah tersedia. Source dan
+dokumentasi ada di repository privat di atas; tiga luaran berikut sudah
+disiapkan oleh kelompok:
 
-- Video demo/presentasi di YouTube.
-- Artikel proyek dalam PDF, berisi identitas seluruh anggota/NIM dan dosen,
-  afiliasi, abstrak, pendahuluan, metode, hasil/pembahasan, kesimpulan dan pustaka.
-- Bukti submit artikel dalam PDF/DOC beserta tautan atau nomor submission.
-  Lembar tugas mensyaratkan media yang ditentukan/disetujui dosen dan menyebut
-  minimal terindeks Sinta; pastikan tujuan publikasi disetujui dosen.
+- Video demo/presentasi telah diunggah ke YouTube. Pastikan video dapat
+  diakses dosen dan judul/deskripsinya mencantumkan judul proyek, anggota, dan
+  tautan repository.
+- Artikel proyek dalam PDF telah disusun, berisi identitas seluruh anggota/NIM
+  dan dosen, afiliasi, abstrak, pendahuluan, metode, hasil/pembahasan,
+  kesimpulan dan pustaka.
+- Bukti submit artikel dalam PDF/DOC telah disiapkan beserta tautan atau nomor
+  submission. Media tujuan mengikuti instruksi dosen dan menyebut minimal
+  terindeks Sinta.
 
-Dokumen ini tidak mengklaim video, artikel atau submit sudah selesai. Isi identitas
-dan kontribusi anggota sesuai pekerjaan sebenarnya; cantumkan atribusi pustaka,
-template atau kode pihak lain yang digunakan.
+Tautan video, nama file artikel, dan detail bukti submit akan dicantumkan di
+sini setelah diterima dari pemilik. Isi identitas dan kontribusi anggota sesuai
+pekerjaan sebenarnya; cantumkan atribusi pustaka, template atau kode pihak lain
+yang digunakan.

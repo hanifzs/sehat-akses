@@ -365,6 +365,10 @@ Perubahan preview hilang saat berhenti; MySQL sumber dan versi PHP tetap disimpa
 
 - Proyek Sehat Akses baru memakai paket gratis; tidak membeli/upgrade layanan.
   Kuota gratis/cold start tetap berlaku dan harus dipantau.
+- Luaran pengumpulan (10 Desember 2026): video demo YouTube, artikel proyek PDF,
+  dan bukti submit artikel sudah tersedia, melengkapi source/dokumentasi GitHub.
+  Repository tetap privat; akses dosen/pemeriksa diberikan secara manual.
+  Rincian dan tautan dicatat di `../docs/SUBMISSION.md`.
 - Branch `verification-20261204` hanya memuat fixture fiktif, dengan expiry satu
   hari. Staging tidak bergantung pada branch tersebut. Branch utama proyek staging
   tidak mempunyai expiry satu hari; namanya `production` adalah label default Neon,
