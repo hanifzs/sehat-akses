@@ -365,10 +365,13 @@ Perubahan preview hilang saat berhenti; MySQL sumber dan versi PHP tetap disimpa
 
 - Proyek Sehat Akses baru memakai paket gratis; tidak membeli/upgrade layanan.
   Kuota gratis/cold start tetap berlaku dan harus dipantau.
-- Luaran pengumpulan (10 Desember 2026): video demo YouTube, artikel proyek PDF,
-  dan bukti submit artikel sudah tersedia, melengkapi source/dokumentasi GitHub.
-  Repository tetap privat; akses dosen/pemeriksa diberikan secara manual.
-  Rincian dan tautan dicatat di `../docs/SUBMISSION.md`.
+- Luaran pengumpulan (10 Desember 2026): video YouTube
+  <https://youtu.be/n1mLUxfHbzY>, artikel “Pengembangan SehatAkses sebagai Sistem
+  Informasi Pencarian dan Pemetaan Fasilitas Kesehatan Berbasis Web di Kabupaten
+  Sidoarjo”, dan bukti submit JUTIK nomor 6338 (8 Desember 2026) sudah tersedia,
+  melengkapi source/dokumentasi GitHub. Repository tetap privat; akses
+  dosen/pemeriksa diberikan secara manual. Rincian dicatat di
+  `../docs/SUBMISSION.md`.
 - Branch `verification-20261204` hanya memuat fixture fiktif, dengan expiry satu
   hari. Staging tidak bergantung pada branch tersebut. Branch utama proyek staging
   tidak mempunyai expiry satu hari; namanya `production` adalah label default Neon,

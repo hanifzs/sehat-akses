@@ -38,17 +38,15 @@ Status terkini **10 Desember 2026**: kelima luaran sudah tersedia. Source dan
 dokumentasi ada di repository privat di atas; tiga luaran berikut sudah
 disiapkan oleh kelompok:
 
-- Video demo/presentasi telah diunggah ke YouTube. Pastikan video dapat
-  diakses dosen dan judul/deskripsinya mencantumkan judul proyek, anggota, dan
-  tautan repository.
-- Artikel proyek dalam PDF telah disusun, berisi identitas seluruh anggota/NIM
-  dan dosen, afiliasi, abstrak, pendahuluan, metode, hasil/pembahasan,
-  kesimpulan dan pustaka.
-- Bukti submit artikel dalam PDF/DOC telah disiapkan beserta tautan atau nomor
-  submission. Media tujuan mengikuti instruksi dosen dan menyebut minimal
-  terindeks Sinta.
+- Video demo/presentasi telah diunggah ke YouTube:
+  <https://youtu.be/n1mLUxfHbzY>.
+- Artikel proyek PDF: **“Pengembangan SehatAkses sebagai Sistem Informasi
+  Pencarian dan Pemetaan Fasilitas Kesehatan Berbasis Web di Kabupaten
+  Sidoarjo”**, file yang disubmit bernama *Artikel SehatAkses Final.pdf*.
+- Bukti submit artikel: screenshot workflow jurnal **Jurnal Teknologi
+  Informasi dan Komputer (JUTIK)**, submission **6338** (*Thalita et al.*),
+  file 20836 dan tanggal **8 Desember 2026**.
 
-Tautan video, nama file artikel, dan detail bukti submit akan dicantumkan di
-sini setelah diterima dari pemilik. Isi identitas dan kontribusi anggota sesuai
-pekerjaan sebenarnya; cantumkan atribusi pustaka, template atau kode pihak lain
-yang digunakan.
+Media tujuan mengikuti instruksi dosen dan menyebut minimal terindeks Sinta.
+Isi identitas dan kontribusi anggota sesuai pekerjaan sebenarnya; cantumkan
+atribusi pustaka, template atau kode pihak lain yang digunakan.
