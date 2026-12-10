@@ -369,9 +369,9 @@ Perubahan preview hilang saat berhenti; MySQL sumber dan versi PHP tetap disimpa
   <https://youtu.be/n1mLUxfHbzY>, artikel “Pengembangan SehatAkses sebagai Sistem
   Informasi Pencarian dan Pemetaan Fasilitas Kesehatan Berbasis Web di Kabupaten
   Sidoarjo”, dan bukti submit JUTIK nomor 6338 (8 Desember 2026) sudah tersedia,
-  melengkapi source/dokumentasi GitHub. Repository tetap privat; akses
-  dosen/pemeriksa diberikan secara manual. Rincian dicatat di
-  `../docs/SUBMISSION.md`.
+  melengkapi source/dokumentasi GitHub. Repository kini publik sehingga
+  dosen/pemeriksa dapat mengakses source dan dokumentasi tanpa undangan akses.
+  Rincian dicatat di `../docs/SUBMISSION.md`.
 - Branch `verification-20261204` hanya memuat fixture fiktif, dengan expiry satu
   hari. Staging tidak bergantung pada branch tersebut. Branch utama proyek staging
   tidak mempunyai expiry satu hari; namanya `production` adalah label default Neon,

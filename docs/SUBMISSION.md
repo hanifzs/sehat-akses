@@ -14,7 +14,7 @@ belum diukur. Aplikasi tidak terintegrasi dengan antrean resmi fasilitas.
 
 ## Source dan dokumentasi GitHub
 
-- Repository: https://github.com/hanifzs/sehat-akses (privat).
+- Repository: https://github.com/hanifzs/sehat-akses (publik).
 - Implementasi terkini: [`../next/`](../next/README.md).
 - Instalasi dan konfigurasi: [`../next/README.md`](../next/README.md#jalankan-lokal).
 - Stack, Queue, Linked List, Rekursif, Tree, Graph dan bukti penggunaannya:
@@ -26,16 +26,15 @@ belum diukur. Aplikasi tidak terintegrasi dengan antrean resmi fasilitas.
   dan [`MAP-SOURCES.md`](../next/docs/MAP-SOURCES.md).
 - Source PHP/MySQL lama dipertahankan di luar `next/`; gunakan panduan sesuai versi.
 
-Repository privat harus diberikan akses kepada dosen/pemeriksa. Jika kelak
-diubah menjadi publik, periksa ulang seluruh file dan riwayat commit dahulu.
-Jangan mengunggah `.env`, `private/`, token, password, dump database, sesi,
-log atau data pribadi. Template `.env.example` hanya berisi placeholder.
-Dependency/build tidak disertakan; jalankan instalasi sesuai README.
+Repository publik dapat diakses tanpa login GitHub. File privat tetap tidak
+disertakan: jangan mengunggah `.env`, `private/`, token, password, dump
+database, sesi, log atau data pribadi. Template `.env.example` hanya berisi
+placeholder. Dependency/build tidak disertakan; jalankan instalasi sesuai README.
 
 ## Luaran lain sesuai lembar penilaian
 
 Status terkini **10 Desember 2026**: kelima luaran sudah tersedia. Source dan
-dokumentasi ada di repository privat di atas; tiga luaran berikut sudah
+dokumentasi ada di repository publik di atas; tiga luaran berikut sudah
 disiapkan oleh kelompok:
 
 - Video demo/presentasi telah diunggah ke YouTube:

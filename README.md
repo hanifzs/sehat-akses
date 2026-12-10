@@ -6,7 +6,7 @@ Bukan sistem resmi fasilitas kesehatan, bukan rekam medis, bukan alat diagnosis.
 
 ## Aplikasi terkini: Next.js + PostgreSQL/Neon + Vercel
 
-- **Repository source:** https://github.com/hanifzs/sehat-akses (privat; pemeriksa perlu akses).
+- **Repository source:** https://github.com/hanifzs/sehat-akses (publik).
 - **Website staging:** https://sehat-akses-staging.vercel.app/
 - **Source aplikasi terkini dan cara menjalankan:** [`next/README.md`](next/README.md).
 - **Pemetaan enam struktur data dan bukti fitur:** [`next/docs/ASSESSMENT.md`](next/docs/ASSESSMENT.md).
@@ -20,7 +20,7 @@ dipertahankan. Database, akun, password, session, log, snapshot dan data pasien
 tidak disertakan. Gunakan `.env.example` sebagai template, bukan credential asli.
 Upload source ke GitHub tidak memindahkan database atau mengganti website Vercel.
 
-Setelah mendapat akses repository:
+Untuk menjalankan dari source:
 
 ```powershell
 git clone https://github.com/hanifzs/sehat-akses.git
