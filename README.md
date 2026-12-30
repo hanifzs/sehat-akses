@@ -8,6 +8,7 @@ Bukan sistem resmi fasilitas kesehatan, bukan rekam medis, bukan alat diagnosis.
 
 - **Repository source:** https://github.com/hanifzs/sehat-akses (publik).
 - **Website staging:** https://sehat-akses-staging.vercel.app/
+- **Login dan akun uji untuk dosen:** [`docs/AKUN-UJI.md`](docs/AKUN-UJI.md) — termasuk Admin dengan hak tulis; baca peringatan sebelum memakai.
 - **Source aplikasi terkini dan cara menjalankan:** [`next/README.md`](next/README.md).
 - **Pemetaan enam struktur data dan bukti fitur:** [`next/docs/ASSESSMENT.md`](next/docs/ASSESSMENT.md).
 - **Operasi, alasan pemilihan, dan kompleksitas:** [`next/docs/STRUCTURES.md`](next/docs/STRUCTURES.md).
@@ -16,8 +17,10 @@ Bukan sistem resmi fasilitas kesehatan, bukan rekam medis, bukan alat diagnosis.
 - **Panduan pengumpulan proyek:** [`docs/SUBMISSION.md`](docs/SUBMISSION.md).
 
 Repository memuat implementasi Next.js di `next/` dan source PHP lama yang tetap
-dipertahankan. Database, akun, password, session, log, snapshot dan data pasien
-tidak disertakan. Gunakan `.env.example` sebagai template, bukan credential asli.
+dipertahankan. Database, session, log, snapshot dan data pasien asli tidak
+disertakan. Pengecualian atas permintaan pemilik: kredensial delapan akun uji
+staging dicantumkan di `docs/AKUN-UJI.md` untuk penilaian. `.env`, token dan
+folder `private/` tetap tidak diunggah. Gunakan `.env.example` sebagai template.
 Upload source ke GitHub tidak memindahkan database atau mengganti website Vercel.
 
 Untuk menjalankan dari source:

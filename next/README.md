@@ -4,9 +4,11 @@
 Versi PHP dan data MySQL lama tetap utuh. Jangan menyamakan build lokal dengan
 deployment online. Status dan hasil terbaru: [`docs/STATUS.md`](docs/STATUS.md).
 
-Staging: **https://sehat-akses-staging.vercel.app/**. Akun penguji tiga role ada
-hanya pada `private/staging-access.private.json` di mesin pengelola. Jangan
-membagikan file/credential tersebut. Ini tetap simulasi akademik, bukan sistem
+Staging: **https://sehat-akses-staging.vercel.app/**. Atas permintaan eksplisit
+pemilik pada 30 Desember 2026, kredensial akun uji untuk penilaian tersedia di
+[`../docs/AKUN-UJI.md`](../docs/AKUN-UJI.md), termasuk akun Admin dengan hak
+perubahan data/akun. File `private/`, konfigurasi dan token tetap tidak dibagikan.
+Ini tetap simulasi akademik, bukan sistem
 pendaftaran resmi; bukan cutover data pasien/akun PHP ke production.
 
 Alur beranda: **Cari fasilitas → halaman masuk → pilih Admin/Petugas/Pasien →

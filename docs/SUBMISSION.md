@@ -15,6 +15,11 @@ belum diukur. Aplikasi tidak terintegrasi dengan antrean resmi fasilitas.
 ## Source dan dokumentasi GitHub
 
 - Repository: https://github.com/hanifzs/sehat-akses (publik).
+- Website yang dapat dicoba: <https://sehat-akses-staging.vercel.app/>.
+- Login: <https://sehat-akses-staging.vercel.app/masuk>.
+- Akun uji untuk dosen: [`AKUN-UJI.md`](AKUN-UJI.md). Kredensial diberikan
+  pemilik untuk dipublikasikan pada 30 Desember 2026; termasuk akun Admin yang
+  dapat mengubah data/akun. Baca peringatan akses publik pada halaman tersebut.
 - Implementasi terkini: [`../next/`](../next/README.md).
 - Instalasi dan konfigurasi: [`../next/README.md`](../next/README.md#jalankan-lokal).
 - Stack, Queue, Linked List, Rekursif, Tree, Graph dan bukti penggunaannya:
@@ -27,9 +32,13 @@ belum diukur. Aplikasi tidak terintegrasi dengan antrean resmi fasilitas.
 - Source PHP/MySQL lama dipertahankan di luar `next/`; gunakan panduan sesuai versi.
 
 Repository publik dapat diakses tanpa login GitHub. File privat tetap tidak
-disertakan: jangan mengunggah `.env`, `private/`, token, password, dump
-database, sesi, log atau data pribadi. Template `.env.example` hanya berisi
+disertakan: jangan mengunggah `.env`, `private/`, token, password di luar
+akun uji yang secara eksplisit dipublikasikan di `AKUN-UJI.md`, dump database,
+sesi, log atau data pribadi. Template `.env.example` hanya berisi
 placeholder. Dependency/build tidak disertakan; jalankan instalasi sesuai README.
+
+Sertakan link website dan halaman akun uji pada **LMS** agar dosen bisa masuk.
+Perubahan repository ini tidak otomatis memperbarui pengumpulan di LMS.
 
 ## Luaran lain sesuai lembar penilaian
 

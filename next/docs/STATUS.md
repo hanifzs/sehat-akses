@@ -334,7 +334,17 @@ Preview isolated menggunakan `npm run preview:local -- <private-export.json>`;
 akun sementara acak hanya ada di file temporary privat, tidak dicetak dalam chat.
 Perubahan preview hilang saat berhenti; MySQL sumber dan versi PHP tetap disimpan.
 
-## Akses staging privat
+## Akses staging
+
+- **Pembaruan 30 Desember 2026:** pemilik secara eksplisit meminta kredensial
+  delapan akun uji yang diberikannya dipublikasikan untuk penilaian. Lihat
+  [`AKUN-UJI.md`](../../docs/AKUN-UJI.md). Termasuk akun Admin dengan hak tulis,
+  sehingga akses ini tidak read-only. File `.env`, token dan folder `private/`
+  tetap tidak diunggah. Catatan penyimpanan privat di bawah adalah prosedur
+  sebelumnya; tidak berlaku sebagai klaim kerahasiaan kredensial yang kini
+  dipublikasikan. Tidak ada reset password, mutasi akun/assignment/tiket, atau
+  pengujian login ulang dalam pembaruan dokumentasi ini. Penyerahan link dan
+  akun ke LMS tetap dilakukan pemilik secara terpisah.
 
 - URL masuk: https://sehat-akses-staging.vercel.app/masuk
 - Pilih kartu **Admin**, **Petugas**, atau **Pasien**, lalu isi akun sesuai peran.
